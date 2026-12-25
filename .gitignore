@@ -1,0 +1,6 @@
+maestro-progresso*.json
+.env*
+*.dat
+*.wav
+.openai/
+node_modules/
