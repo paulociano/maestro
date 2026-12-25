@@ -34,3 +34,7 @@ As faixas são gravações com BPM de referência. A reprodução pode se afasta
 ## Dependências
 
 MediaPipe Tasks Vision 0.10.22-rc.20250304 e WebAssembly do pacote @mediapipe/tasks-vision, Apache 2.0. Licença em dist/vision/LICENSE.txt. Modelo Google Hand Landmarker float16 v1 de https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task. As três trilhas instrumentais e a ilustração foram geradas para o simulador.
+
+## Edição de concerto
+
+A revisão visual mantém o motor 1.5 e separa o programa da área de regência. A direção visual e os limites dos testes estão em [DESIGN.md](DESIGN.md). Fontes Bodoni Moda e DM Sans distribuídas pelo Fontsource, com licenças OFL em dist/fonts.

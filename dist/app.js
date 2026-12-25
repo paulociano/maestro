@@ -9,17 +9,38 @@ const canvas=$('pad'),ctx=canvas.getContext('2d'),modal=$('modal')
 let W,H,R,cx,cy,pts=[]
 function size(){
  W=canvas.clientWidth;H=canvas.clientHeight;let d=Math.min(devicePixelRatio,2);canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0)
- R=Math.min((H-(W<701?215:210))/2.4,W*.32,160);cx=W/2;cy=H/2+(W<701?28:-7)
+ R=Math.min((H-155)/2.35,W*.30,175);cx=W/2;cy=H/2-4
  pts=({2:[[0,1],[0,-1]],3:[[-.35,1],[1,.25],[0,-1]],4:[[0,1],[-1.02,.21],[1.02,.21],[0,-1]]})[meter].map(([x,y])=>[cx+x*R,cy+y*R])
 }
 new ResizeObserver(size).observe(canvas);size()
 function toast(s){$('message').textContent=s;clearTimeout(notice);notice=setTimeout(()=>$('message').textContent='',4200)}
-function openPanel(title,html){if(running&&title!=='Mesa de som'){if(demo)reset();else pause()}modal.innerHTML='<button class=close aria-label="Fechar" onclick="modal.close()">'+icon('x')+'</button><span class=tag>Maestro</span><h2>'+title+'</h2>'+html;if(!modal.open)modal.showModal()}
+function openPanel(title,html){
+ if(running&&title!=='Mesa de som'){if(demo)reset();else pause()}
+ modal.innerHTML='<button class=close aria-label="Fechar" onclick="modal.close()">'+icon('x')+'</button><h2 id=modalTitle>'+title+'</h2>'+html
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+ modal.querySelector('.close').focus()
+}
 function option(a,b,fn,on=false){return '<button class="option '+(on?'on':'')+'" onclick="'+fn+'"><span>'+a+'<small>'+b+'</small></span></button>'}
 function library(){openPanel('Repertório',pieces.map(([a,b],i)=>option(a,b,'selectPiece('+i+')',i===piece)).join('')+option('Coral SATB','Soprano, contralto, tenor e baixo','voicePanel()')+'<p>Use uma gravação ou até oito faixas sincronizadas, uma por naipe. Para coral com vozes, carregue as gravações do seu grupo.</p><input type=file id=files multiple accept="audio/*"><div class=flex>BPM da gravação<input type=number id=base min=35 max=220 value=90></div><button class=gold onclick="importAudio()">Usar minhas faixas</button>')}
 function importAudio(){let arr=[...$('files').files],base=+$('base').value;if(!arr.length||arr.length>8||base<35||base>220){openPanel('Importação','<p>Escolha de 1 a 8 arquivos de áudio e informe o andamento entre 35 e 220 BPM.</p>'+option('Voltar','Repertório','library()'));return}
  reset();files.forEach(f=>URL.revokeObjectURL(f.url));files=arr.map(f=>({url:URL.createObjectURL(f),name:f.name}));pieces[3]=['Meu ensemble',arr.length+' faixa(s) locais',base];selectPiece(3)}
-function selectPiece(i){reset();piece=i;tracks.forEach(t=>{t.a.removeAttribute('src');t.a.load()});tracks=(i===3?files:[{url:i+'.mp3',name:pieces[i][1]}]).map(f=>{let a=new Audio(f.url);a.loop=true;a.preload='auto';a.preservesPitch=true;a.onerror=()=>{if(tracks.some(t=>t.a===a)){pause();toast('Falha ao abrir a faixa. Experimente MP3 ou WAV.')}};return {a,name:f.name,gain:1,solo:false}});$('title').textContent=pieces[i][0];$('subtitle').textContent=pieces[i][1];modal.close();sound()}
+function selectPiece(i){
+ reset();piece=i
+ tracks.forEach(t=>{t.a.removeAttribute('src');t.a.load()})
+ tracks=(i===3?files:[{url:i+'.mp3',name:pieces[i][1]}]).map(f=>{
+  const a=new Audio(f.url)
+  a.loop=true;a.preload='auto';a.preservesPitch=true
+  a.onerror=()=>{if(tracks.some(t=>t.a===a)){pause();toast('Falha ao abrir a faixa. Experimente MP3 ou WAV.')}}
+  return {a,name:f.name,gain:1,solo:false}
+ })
+ const [first,...rest]=pieces[i][0].split(' ')
+ const second=document.createElement('i')
+ second.textContent=rest.join(' ')
+ $('title').replaceChildren(first+' ',second)
+ $('subtitle').textContent=pieces[i][1]
+ modal.close();sound()
+}
 function sound(){
  let solo=tracks.some(t=>t.solo);tracks.forEach(t=>{t.a.volume=muted||solo&&!t.solo?0:t.gain*dynamic*$('vol').value/100;t.a.playbackRate=clamp(bpm/pieces[piece][2],.35,3)})
  $('mute').innerHTML=icon(muted||!+$('vol').value?'off':'volume')
@@ -32,7 +53,6 @@ function changeMeter(m){mode(0);meter=m;size();reset();modal.close()}
 function journey(){openPanel('Jornada de regência',levels.map(([name,m,t,n,min],i)=>option((i+1)+' · '+name+'　'+(best[i]>=min?'✓ '+best[i]+'%':''),m+'/4 · '+t+' BPM · '+n+' pulsos · meta '+min+'%','lesson('+i+')',guided&&level===i)).join(''))}
 function lesson(i){level=i;guided=true;meter=levels[i][1];target=levels[i][2];modal.close();size();reset()}
 function mode(g){if(g){journey();return}guided=false;reset()}
-function studio(){if(guided)mode(0);else help()}
 function finish(){pause();let p=Math.round(score.reduce((a,b)=>a+b,0)/score.length),[name,m,t,n,min]=levels[level],pass=p>=min
  best[level]=Math.max(p,best[level]||0);historyList.unshift({name,p,date:new Date().toLocaleDateString('pt-BR'),b:intervals.length?Math.round(60000/(intervals.reduce((a,b)=>a+b,0)/intervals.length)):0,n,samples});historyList=historyList.slice(0,50)
  try{localStorage.maestroHistory=JSON.stringify(historyList);localStorage.maestroBest=JSON.stringify(best)}catch{}
@@ -47,6 +67,11 @@ function read(){
  $('time').style.width=guided&&!demo?100*hits/levels[level][3]+'%':'0'
 }
 function controls(){
+ $('free').setAttribute('aria-pressed',!guided)
+ $('learn').setAttribute('aria-pressed',guided)
+ $('demo').setAttribute('aria-pressed',demo)
+ $('pointer').setAttribute('aria-pressed',!stream)
+ document.querySelectorAll('.step').forEach(button=>button.disabled=guided)
  $('free').classList.toggle('on',!guided);$('learn').classList.toggle('on',guided);$('pointer').classList.toggle('on',!stream)
  $('meter').dataset.meter=meter+'/4';$('meter').innerHTML=meter+'/4　'+['Binário','Ternário','Quaternário'][meter-2]+icon('down')
  $('go').innerHTML=icon(running?'pause':'play')+(running?'Pausar':hits&&!ending?'Continuar':'Iniciar regência')
@@ -86,8 +111,9 @@ canvas.onpointermove=e=>{if(!stream){let r=canvas.getBoundingClientRect();move(e
 canvas.onpointerdown=canvas.onpointermove
 document.addEventListener('keydown',e=>{
  if(modal.open||e.repeat||e.target.tagName==='INPUT')return
+ if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target!==$('go'))return
  if(e.code==='Space'){e.preventDefault();if(!running)toggle();if(!demo)beat(performance.now(),e.shiftKey?.88:.48)}
- if(e.key==='Escape')pause()
+ if(e.key==='Escape'){if(demo)reset();else pause()}
  if(/^[1-8]$/.test(e.key)&&tracks[e.key-1]){let t=tracks[e.key-1];t.gain=t.gain?0:1;sound();toast(t.name+(t.gain?' · entrada':' · silêncio'))}
 })
 const mini=document.createElement('canvas'),v=$('preview');mini.width=96;mini.height=72;const mc=mini.getContext('2d',{willReadFrequently:true})
@@ -137,14 +163,17 @@ function frame(now){
  let [x,y]=curve(i,.56),[x1,y1]=curve(i,.55);ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(y-y1,x-x1));ctx.beginPath();ctx.moveTo(-6,-5);ctx.lineTo(1,0);ctx.lineTo(-6,5);ctx.lineWidth=2.2;ctx.strokeStyle='#ffe3a8';ctx.stroke();ctx.restore()
  }
  pts.forEach(([x,y],i)=>{let active=i===at;ctx.shadowBlur=active?23:6;ctx.shadowColor=active?'#ffbe52':'#000'
- if(active){circle(x,y,rad+7+2*Math.sin(now/320),'#ffdd9577',false,1.5);if(guided&&running)circle(x,y,rad+7+22*(1-((now-(last||started))%period)/period),'#fff5ce',false,2)}
+ if(active){circle(x,y,rad+7,'#ffdd95aa',false,1.5);if(guided&&running&&!reduced.matches)circle(x,y,rad+7+22*(1-((now-(last||started))%period)/period),'#fff5ce',false,2)}
  circle(x,y,rad,active?'#ffda91':'#0b1326ee');circle(x,y,rad,'#ffdfaa',false,1.6);ctx.shadowBlur=0;ctx.fillStyle=active?'#251a0c':'#ffe3ab';ctx.font='bold '+(rad+1)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,x,y+1)})
  ctx.restore()
  }
- trail=trail.filter(p=>now-p.t<320);ctx.save();ctx.shadowBlur=15;ctx.shadowColor='#ffda85'
+ trail=trail.filter(p=>now-p.t<320)
+ if(reduced.matches)trail=trail.slice(-1)
+ ctx.save();ctx.shadowBlur=reduced.matches?0:15;ctx.shadowColor='#ffda85'
  trail.forEach((p,i)=>{let a=1-(now-p.t)/320;circle(p.x,p.y,i===trail.length-1?7:4*a,'rgba(255,246,202,'+a+')')});ctx.restore()
  requestAnimationFrame(frame)
 }
 async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('Tela cheia indisponível neste navegador.')}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(demo)reset();else pause();if(stream)mouseMode()}})
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 window.addEventListener('DOMContentLoaded',()=>{selectPiece(0);requestAnimationFrame(frame)})

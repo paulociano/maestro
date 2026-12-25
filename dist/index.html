@@ -1,17 +1,72 @@
-<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Maestro • Estúdio de Regência</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#090e18;color:#faf6ed;font:14px Arial,sans-serif;--gold:#f3d093;--line:#ffffff21;--dim:#abb4c7}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid transparent;background:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 15px;transition:.2s}button:hover,select:hover{background:#ffffff10;color:var(--gold)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}header,.row,nav,.flex,footer{display:flex;align-items:center}header,.row,footer{justify-content:space-between}header{height:76px;padding:0 4%;border-bottom:1px solid var(--line);background:#090e18}strong{font:25px Georgia;letter-spacing:4px}strong svg{width:41px;height:43px;color:var(--gold);margin-right:10px}nav{height:100%;gap:20px;position:absolute;left:50%;transform:translateX(-50%);height:76px}nav button{height:100%;border-radius:0;color:var(--dim)}nav button:first-child{color:var(--gold);border-bottom:2px solid}header aside button{padding:10px;color:#ccd2df}.stage{height:clamp(460px,calc(100svh - 330px),980px);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#070d19ca,transparent 37%,#01040d15 65%,#070d19ed),url(hall.webp) center/cover;border-bottom:1px solid var(--line)}.row{padding:24px 4%;pointer-events:none}.row>*{pointer-events:auto}#piece{text-align:left;padding:0;gap:16px}#piece b{font:clamp(23px,2.1vw,36px) Georgia;display:block}small{color:var(--dim);font-size:13px;display:block;margin-top:6px}#piece>i,.icon{display:grid;place-items:center;background:#eac58913;border:1px solid #efcc913d;color:var(--gold);border-radius:13px;width:56px;height:56px}#piece i svg{width:29px;height:29px}.tabs,.glass{border:1px solid var(--line);background:#0a101ee0;backdrop-filter:blur(14px);border-radius:12px}.tabs{padding:4px;display:flex}.tabs button{color:#c4ccdc;font-size:13px}.tabs .on,.on{background:#f4cf921c;border-color:#f4cf9244;color:var(--gold)}#pad{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:none;cursor:crosshair}.low{position:absolute;bottom:0;width:100%}.glass{font-size:13px;padding:12px 16px}.glass svg{width:18px;height:18px}.square{padding:12px}.low>div{gap:10px}.dot{height:7px;width:7px;background:#8994ab;border-radius:50%}.live{background:#72eeb9;box-shadow:0 0 10px #76ebbe}.beats{position:absolute;left:50%;transform:translateX(-50%);gap:14px!important}.beats span{height:10px;width:10px;border-radius:50%;background:#ffffff42}.beats .lit{background:var(--gold);box-shadow:0 0 16px #ffd28a;transform:scale(1.28)}#tip{position:absolute;bottom:74px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff6e8;text-shadow:0 1px 6px black;font-weight:500;background:#070d19ad;padding:7px 14px;border-radius:30px;font-size:13px;pointer-events:none}
-.deck{display:grid;grid-template-columns:1fr 1.25fr 1fr;max-width:1380px;margin:auto;padding:30px 4%;align-items:center;min-height:190px}.deck section{padding:0 10%;text-align:center}.deck section+section{border-left:1px solid var(--line)}label,.tag{font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}label{display:flex;gap:9px;align-items:center;justify-content:center}label svg,.tag{color:var(--gold)}.read{justify-content:center;gap:22px;margin:10px 0}.number{font:43px Georgia}.number em{font:12px Arial;color:var(--dim);letter-spacing:1px}.round{border-radius:50%;border-color:var(--line);width:32px;height:32px;padding:0;font-size:20px}.gold{background:linear-gradient(115deg,#ffe5ae,#e8bc78);color:#1b160e;font-weight:bold;box-shadow:0 4px 30px #f9ce8016}.gold:hover{color:black;background:#ffe4ad;transform:translateY(-1px)}#go{font-size:17px;padding:18px 30px;border-radius:32px;width:100%;max-width:310px}#go svg{fill:currentColor;width:18px}.mid{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px}.mid button{font-size:13px;padding:8px;color:#ced4e2}.mid button.on{color:var(--gold)}.mid svg{width:17px}.track{margin:auto;max-width:252px}.bars{height:26px;display:flex;align-items:center;gap:4px;justify-content:center}.bars i{background:#303849;flex:1;border-radius:3px}.bars .fill{background:var(--gold)}#dyn{font:italic 40px Georgia;color:var(--gold)}#dynName{color:#d1d6df}.spread{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font:italic 14px Georgia;margin-top:5px}footer{border-top:1px solid var(--line);padding:8px 4%;color:var(--dim);font-size:13px}footer button{padding:9px 4px}input[type=range]{accent-color:var(--gold);height:4px;width:110px}.flex{gap:10px}#preview{position:absolute;bottom:86px;left:4%;width:180px;border-radius:12px;transform:scaleX(-1);border:1px solid var(--line);pointer-events:none}dialog{background:#111a29;color:inherit;border:1px solid #ffffff26;border-radius:22px;width:min(520px,94vw);padding:30px;max-height:88svh}dialog::backdrop{background:#020610ad;backdrop-filter:blur(8px)}h2{font:30px Georgia;margin:12px 0 22px}p,li{color:#c6d0e2;line-height:1.6}li{margin-bottom:10px}.close{float:right;padding:6px}.option{border:1px solid var(--line);width:100%;justify-content:flex-start;text-align:left;margin:5px 0;padding:16px}.option small{line-height:1.45}dialog .gold{margin-top:16px;width:100%}select,input[type=number]{border:1px solid var(--line);background:#172135;padding:9px;border-radius:8px}dialog .flex{margin:14px 0;justify-content:space-between}input[type=file]{width:100%;padding:12px;border:1px dashed #ffffff42;border-radius:10px}#message{position:fixed;left:50%;top:12%;transform:translateX(-50%);background:#1d2a41;padding:15px;border-radius:10px;z-index:5;max-width:92%;width:max-content}#message:empty,[hidden]{display:none!important}#time{height:2px;background:var(--gold);width:0;position:absolute;bottom:0}
-@media(max-width:850px){.deck section{padding:0 5%}nav{gap:2px}nav button{padding:10px}strong{font-size:19px;letter-spacing:2px}.tabs button{padding:10px}#go{padding:16px 12px}.mid{gap:1px}.read{gap:10px}}
-@media(max-width:700px){header{height:60px}nav{top:60px;width:100%;height:43px;justify-content:center;background:#0c1220}nav button{font-size:12px}nav svg{width:16px}.stage{margin-top:43px;height:max(435px,55svh)}.row{padding:14px 4%;align-items:flex-start}.row:first-child{flex-direction:column;gap:12px}.tabs{padding:2px}.tabs button{padding:7px 11px;font-size:12px}#piece i{height:42px;width:42px}#piece b{font-size:21px}.deck{grid-template-columns:1fr 1fr;padding:16px 3%;gap:10px 0}.deck section:nth-child(2){grid-area:1/1/2/3;border:0}.number,#dyn{font-size:30px}.mid{margin-top:4px}.bars{gap:2px}.low .glass{font-size:0;gap:0;padding:10px}.low .dot{display:none}.beats{bottom:29px}#tip{bottom:55px;font-size:12px}.read{gap:8px}.round{width:26px;height:26px}.tag,label{font-size:10px}footer{font-size:11px}footer input[type=range]{width:55px}#preview{width:92px;bottom:64px}#dynName{font-size:12px}dialog{padding:20px}}
-</style><link rel=stylesheet href=tune.css>
-<header><strong class=flex><svg viewBox="0 0 44 44" style="margin:0"><path d="M3 34L9 12L21 34L34 9L41 34M10 34L14 21M30 20L34 34M4 27Q12 39 30 11L37 3"/><circle cx="37" cy="3" r="1.6" fill="currentColor"/></svg>MAESTRO</strong><nav><button onclick="studio()" data-i="wand">Estúdio</button><button onclick="journey()" data-i="map">Jornada</button><button onclick="stats()" data-i="chart">Desempenho</button></nav><aside><button aria-label="Ajuda" onclick="help()" data-i="help"></button><button aria-label="Configurações" onclick="settings()" data-i="set"></button></aside></header>
-<main class=stage><div class=row><button id=piece onclick="library()"><i data-i=music></i><span><b id=title></b><small id=subtitle></small></span><span data-i=down></span></button><div class=tabs><button id=free onclick="mode(0)" data-i=wave>Regência livre</button><button id=learn onclick="mode(1)" data-i=book>Modo guiado</button></div></div>
-<canvas id=pad></canvas><span id=tracking hidden></span><video id=preview hidden autoplay muted playsinline></video><div id=tip></div>
-<div class="row low"><div class=flex><button class=glass id=cam onclick="camera()" data-i=cam>Ativar câmera</button><button class=glass hidden id=calibrate onclick="calibrate()">Calibrar</button><button class="glass square" id=pointer aria-label="Mouse ou toque" onclick="mouseMode()" data-i=mouse></button></div><div class="beats flex" id=beats></div><div class=flex><button class=glass onclick="pattern()" id=meter></button><button class="glass square" aria-label="Tela cheia" onclick="full()" data-i=full></button></div></div><div id=time></div></main>
-<div class=deck><section><label data-i=tempo>Andamento</label><div class="flex read"><button class=round onclick="tempo(-5)" aria-label="Diminuir andamento">−</button><span class=number><span id=bpm>90</span> <em>BPM</em></span><button class=round onclick="tempo(5)" aria-label="Aumentar andamento">+</button></div><small id=tempoName></small></section>
-<section><button class=gold id=go onclick="toggle()"></button><div class=mid><button id=demo onclick="demonstrate()" data-i=play>Demonstração</button><button onclick="reset()" data-i=reset>Reiniciar</button></div></section>
-<section><label data-i=wave>Dinâmica</label><div class="flex read"><span id=dyn></span><span id=dynName></span></div><div class=track><div class=bars id=bars></div><div class=spread><span>pp</span><span>p</span><span>mp</span><span>mf</span><span>f</span><span>ff</span></div></div></section></div>
-<footer><button data-i=mix onclick="mixer()">Mesa de som</button><span id=status>Ensaio livre</span><div class=flex><button aria-label="Silenciar" id=mute onclick="silence()" data-i=volume></button><input aria-label=Volume id=vol type=range value=75 oninput="sound()"></div></footer>
-<dialog id=modal></dialog><div id=message></div>
-<script src="gestures.js"></script><script src="app.js"></script><script src="hands.js"></script><script src="coach.js"></script></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f4ec">
+<title>Maestro · Estúdio de regência</title>
+<link rel="preload" href="fonts/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tune.css">
+</head>
+<body>
+<header>
+  <div class="signature"><svg aria-hidden="true" viewBox="0 0 44 44"><path d="M3 38 10 6l10 29L34 5l6 33M8 32Q25 39 40 2M4 39h9M34 39h9"/></svg>Maestro</div>
+  <nav aria-label="Principal">
+    <span aria-current="page">Estúdio</span>
+    <button onclick="journey()">Jornada</button>
+    <button onclick="stats()">Desempenho</button>
+  </nav>
+  <aside><button aria-label="Como reger" title="Como reger" onclick="help()" data-i="help"></button><button aria-label="Configurações" title="Configurações" onclick="settings()" data-i="set"></button></aside>
+</header>
+<main>
+  <section class="program" aria-label="Obra e modo de ensaio">
+    <div class="tabs">
+      <button id="free" onclick="mode(0)">Regência livre</button>
+      <button id="learn" onclick="mode(1)">Modo guiado</button>
+    </div>
+    <button id="piece" aria-haspopup="dialog" onclick="library()">
+      <span class="overline">Repertório <span data-i="down"></span></span>
+      <span id="title"></span>
+      <span id="subtitle"></span>
+    </button>
+  </section>
+  <section class="stage" aria-label="Palco de regência">
+    <img src="hall.webp" fetchpriority="high" alt="" class="hall">
+    <div class="tools">
+      <button id="cam" onclick="camera()" data-i="cam">Ativar câmera</button>
+      <button id="calibrate" hidden onclick="calibrate()">Calibrar</button>
+      <button id="pointer" aria-label="Usar mouse ou toque" title="Usar mouse ou toque" onclick="mouseMode()" data-i="mouse"></button>
+      <button id="screen" aria-label="Alternar tela cheia" title="Tela cheia" onclick="full()" data-i="full"></button>
+    </div>
+    <canvas id="pad" aria-label="Siga os números em ordem ou marque os pulsos com a barra de espaço"></canvas>
+    <video id="preview" hidden autoplay muted playsinline></video>
+    <span id="tracking" hidden></span>
+    <div class="cue"><span id="tip"></span><div id="beats" aria-hidden="true"></div></div>
+    <div id="time"></div>
+  </section>
+  <section class="score" aria-label="Parâmetros musicais">
+    <div class="line"><div>Andamento<small id="tempoName"></small></div>
+      <div class="tempo"><button class="step" onclick="tempo(-5)" aria-label="Diminuir andamento">−</button>
+      <span><b id="bpm">90</b> <em>BPM</em></span>
+      <button class="step" onclick="tempo(5)" aria-label="Aumentar andamento">+</button></div>
+    </div>
+    <div class="line"><span>Compasso</span><button id="meter" aria-haspopup="dialog" onclick="pattern()"></button></div>
+    <div class="line"><div>Dinâmica<small id="dynName"></small></div><div class="flex"><span id="dyn"></span><div class="bars" id="bars" aria-hidden="true"></div></div></div>
+  </section>
+  <section class="transport" aria-label="Ensaio">
+    <button class="gold" id="go" onclick="toggle()"></button>
+    <div class="actions">
+      <button id="demo" onclick="demonstrate()" data-i="play">Demonstração</button>
+      <button onclick="reset()" data-i="reset">Reiniciar</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <button data-i="mix" onclick="mixer()">Mesa de som</button>
+  <span id="status">Ensaio livre</span>
+  <div class="flex"><button aria-label="Silenciar ou reativar som" id="mute" onclick="silence()" data-i="volume"></button><input aria-label="Volume" id="vol" type="range" value="75" oninput="sound()"></div>
+</footer>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="message" role="status"></div>
+<script src="gestures.js"></script><script src="app.js"></script><script src="hands.js"></script><script src="coach.js"></script>
+</body></html>
